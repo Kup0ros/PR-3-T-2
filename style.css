@@ -1,0 +1,112 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #a0a8b4;
+    font-family: sans-serif; /* Спрощено */
+    color: #2c3e50;
+    margin: 0;
+    padding: 40px;
+}
+
+.title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #1a508b;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+}
+
+.grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    font-size: 0; 
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.box {
+    display: inline-block;
+    vertical-align: top;
+    width: 50%;
+    height: 45vh; 
+    min-height: 280px;
+    padding: 45px; 
+    font-size: 1rem;
+    border-right: 1px solid #d1d9e6;
+    border-bottom: 1px solid #d1d9e6;
+}
+
+.box:nth-child(2n) {
+    border-right: none;
+}
+.box:nth-last-child(-n+2) {
+    border-bottom: none;
+}
+
+.h {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+/* Номер блоку береться з data-n */
+.h::before {
+    content: attr(data-n);
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: rgba(26, 80, 139, 0.15); 
+    position: absolute;
+    top: -20px;
+    left: -5px;
+}
+
+.h h3 {
+    position: relative;
+    margin: 0;
+    padding-top: 10px;
+    text-transform: uppercase;
+    color: #1a508b;
+    border-bottom: 3px solid #1a508b; 
+    display: inline-block;
+}
+
+.list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.list li {
+    padding-left: 25px;
+    margin-bottom: 12px;
+    position: relative;
+    line-height: 1.4;
+}
+
+.list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 8px;
+    height: 8px;
+    background-color: #1a508b;
+}
+
+.list li:nth-child(even) {
+    color: #e67e22;
+    font-weight: 500;
+}
+
+@media (max-width: 850px) {
+    .box {
+        width: 100%;
+        height: auto;
+        border-right: none;
+    }
+    .box:nth-last-child(2) {
+        border-bottom: 1px solid #d1d9e6;
+    }
+}
